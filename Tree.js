@@ -47,4 +47,49 @@ export default class Tree {
       }
     }
   }
+
+  delete(value, node = this.root) {
+    if (!node) return;
+
+    if (value > node.data) {
+      node.right = this.delete(value, node.right);
+    } else if (value < node.data) {
+      node.left = this.delete(value, node.left);
+    } else {
+      // node found
+
+      // no child
+      if (!node.left && !node.right) return null;
+
+      // one child
+      if (!node.left) return node.right;
+      if (!node.right) return node.left;
+
+      // two children
+      let succ = this.#inOrderSuccessorParent(node.right);
+      node.data = succ.data;
+      node.right = this.delete(succ.data, node.right);
+    }
+
+    if (
+      node === this.root &&
+      node.data === value &&
+      !node.left &&
+      !node.right
+    ) {
+      this.root = null;
+      return null;
+    }
+
+    return node;
+  }
+
+  #inOrderSuccessorParent(node) {
+    let current = node;
+    while (current.left) {
+      current = current.left;
+    }
+
+    return current;
+  }
 }

@@ -16,3 +16,6 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 };
 
 prettyPrint(tree.root);
+
+tree.delete(8);
+prettyPrint(tree.root);
