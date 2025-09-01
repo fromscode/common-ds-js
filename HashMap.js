@@ -117,7 +117,7 @@ export default class HashMap {
   keys() {
     const keys = [];
     for (const bucket of this.map) {
-      for (const pair of this.map) {
+      for (const pair of bucket) {
         keys.push(pair[0]);
       }
     }
@@ -128,7 +128,7 @@ export default class HashMap {
   values() {
     const values = [];
     for (const bucket of this.map) {
-      for (const pair of this.map) {
+      for (const pair of bucket) {
         values.push(pair[1]);
       }
     }
