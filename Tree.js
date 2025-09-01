@@ -20,4 +20,31 @@ export default class Tree {
 
     return root;
   }
+
+  insert(value) {
+    if (!this.root) {
+      this.root = new Node(value);
+      return;
+    }
+
+    const node = new Node(value);
+    let temp = this.root;
+    while (true) {
+      if (temp.data < value) {
+        if (!temp.right) {
+          temp.right = node;
+          return;
+        } else {
+          temp = temp.right;
+        }
+      } else {
+        if (!temp.left) {
+          temp.left = node;
+          return;
+        } else {
+          temp = temp.left;
+        }
+      }
+    }
+  }
 }
