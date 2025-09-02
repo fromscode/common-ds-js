@@ -217,4 +217,18 @@ export default class Tree {
     dfs(node, -1);
     return height;
   }
+
+  depth(value) {
+    let node = this.root;
+    let depth = 0;
+
+    while (node && node.data !== value) {
+      if (node.data > value) node = node.left;
+      else node = node.right;
+      ++depth;
+    }
+
+    if (!node) return null;
+    return depth;
+  }
 }

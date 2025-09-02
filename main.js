@@ -20,4 +20,4 @@ prettyPrint(tree.root);
 tree.delete(8);
 prettyPrint(tree.root);
 
-console.log(tree.height(67));
+console.log(tree.depth(19));
