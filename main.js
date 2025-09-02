@@ -16,10 +16,9 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 };
 
 prettyPrint(tree.root);
+tree.insert(7000);
+tree.insert(24);
+tree.insert(9);
 
-tree.delete(8);
+tree.rebalance();
 prettyPrint(tree.root);
-
-prettyPrint(tree.root);
-
-console.log(tree.isBalanced());

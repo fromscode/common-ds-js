@@ -249,4 +249,11 @@ export default class Tree {
 
     return check(this.root) !== -1;
   }
+
+  rebalance() {
+    const arr = [];
+    this.inOrderForEach((node) => arr.push(node.data));
+
+    this.root = this.buildTree(arr);
+  }
 }
