@@ -144,4 +144,58 @@ export default class Tree {
     }
     recurse();
   }
+
+  inOrderForEach(callback) {
+    if (!callback || typeof callback !== "function") {
+      throw Error(
+        "Callback function is needed as a parameter but not provided"
+      );
+    }
+
+    function recurse(node) {
+      if (!node) return;
+
+      recurse(node.left);
+      callback(node);
+      recurse(node.right);
+    }
+
+    recurse(this.root);
+  }
+
+  preOrderForEach(callback) {
+    if (!callback || typeof callback !== "function") {
+      throw Error(
+        "Callback function is needed as a parameter but not provided"
+      );
+    }
+
+    function recurse(node) {
+      if (!node) return;
+
+      callback(node);
+      recurse(node.left);
+      recurse(node.right);
+    }
+
+    recurse(this.root);
+  }
+
+  postOrderForEach(callback) {
+    if (!callback || typeof callback !== "function") {
+      throw Error(
+        "Callback function is needed as a parameter but not provided"
+      );
+    }
+
+    function recurse(node) {
+      if (!node) return;
+
+      recurse(node.left);
+      recurse(node.right);
+      callback(node);
+    }
+
+    recurse(this.root);
+  }
 }
