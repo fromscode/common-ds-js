@@ -198,4 +198,23 @@ export default class Tree {
 
     recurse(this.root);
   }
+
+  height(value) {
+    const node = this.find(value);
+    if (!node) return null;
+
+    let height = 0;
+    function dfs(node, depth) {
+      if (!node) {
+        height = Math.max(height, depth);
+        return;
+      }
+
+      dfs(node.left, depth + 1);
+      dfs(node.right, depth + 1);
+    }
+
+    dfs(node, -1);
+    return height;
+  }
 }

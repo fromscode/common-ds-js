@@ -20,8 +20,4 @@ prettyPrint(tree.root);
 tree.delete(8);
 prettyPrint(tree.root);
 
-tree.levelOrderForEach((node) => console.log(node.data));
-tree.levelOrderForEachRecursive((node) => console.log(node.data));
-console.log();
-
-tree.inOrderForEach((node) => console.log(node.data));
+console.log(tree.height(67));
