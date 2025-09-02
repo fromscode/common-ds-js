@@ -92,4 +92,14 @@ export default class Tree {
 
     return current;
   }
+
+  find(value) {
+    let node = this.root;
+    while (node && node.data !== value) {
+      if (value > node.data) node = node.right;
+      else node = node.left;
+    }
+
+    return node;
+  }
 }
