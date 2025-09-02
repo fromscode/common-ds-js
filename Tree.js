@@ -102,4 +102,46 @@ export default class Tree {
 
     return node;
   }
+
+  levelOrderForEach(callback) {
+    if (!callback || typeof callback !== "function") {
+      throw Error(
+        "Callback function is needed as a parameter but not provided"
+      );
+    }
+
+    let queue = [];
+    let node = this.root;
+    if (node) queue.push(node);
+
+    while (queue.length) {
+      node = queue.shift();
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+      callback(node);
+    }
+  }
+
+  levelOrderForEachRecursive(callback) {
+    if (!callback || typeof callback !== "function") {
+      throw Error(
+        "Callback function is needed as a parameter but not provided"
+      );
+    }
+
+    const queue = [];
+    let node = this.root;
+    if (node) queue.push(node);
+
+    function recurse() {
+      if (!queue.length) return;
+
+      const node = queue.shift();
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+      callback(node);
+      recurse(queue);
+    }
+    recurse();
+  }
 }
